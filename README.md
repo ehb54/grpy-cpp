@@ -19,6 +19,14 @@ cmake --build build -j
 ./tests/run.sh build/grpy
 ```
 
+Add `-DGRPY_NATIVE=ON` to optimize for the processor of the machine doing the build. On an
+AMD EPYC 7713 this made it 2.6 times faster on one thread and 1.9 times on 60, with the same
+results. The program may then not run on another machine, so leave it off for anything you
+distribute. It has no effect on Windows.
+
+Another CMake project can include this one with `add_subdirectory()`. US-SOMO does so when
+given `-DSOMO_GRPY_SOURCE_DIR=<this directory>`.
+
 `EIGEN_INCLUDE_DIR` is the directory holding `Eigen/Dense`; UltraScan vendors a copy at
 `us_somo/develop/include`. Without it, CMake looks for a system Eigen3.
 
